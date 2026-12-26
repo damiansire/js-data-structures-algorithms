@@ -26,7 +26,7 @@ jobs:
   link-checker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check README, doc and HTML links
         # Accion de tercero pinneada a SHA completo, con el tag en comentario
