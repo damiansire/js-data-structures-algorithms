@@ -1,0 +1,48 @@
+version: 2
+
+# Without this, updates and security fixes arrive only when somebody looks for them.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # jest-environment-jsdom and the types follow the major of jest, and ts-jest only
+      # accepts the majors of jest it knows.
+      jest:
+        applies-to: version-updates
+        patterns:
+          - jest
+          - jest-environment-jsdom
+          - ts-jest
+          - '@types/jest'
+      # Without majors: one that cannot go in yet would hold back the rest.
+      dev-dependencies:
+        applies-to: version-updates
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # ts-jest requires typescript <7, so with TypeScript 7 `npm ci` fails with
+      # ERESOLVE. Remove this entry when that range accepts it:
+      #   npm view ts-jest peerDependencies.typescript
+      - dependency-name: typescript
+        versions:
+          - '>=7'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
