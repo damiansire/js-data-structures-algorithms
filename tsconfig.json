@@ -2,8 +2,8 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022"],
-    "module": "CommonJS",
-    "moduleResolution": "node",
+    "module": "NodeNext",
+    "types": ["jest", "node"],
     "strict": true,
     "noImplicitAny": true,
     "noImplicitReturns": true,
