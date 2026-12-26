@@ -17,7 +17,7 @@
     "check-metrics": "node scripts/update-metrics.mjs --check",
     "benchmark": "node benchmarks/index.js",
     "build": "tsc --noEmit",
-    "lint": "eslint . --ext .js,.mjs,.cjs",
+    "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -28,7 +28,7 @@
   "author": "Damian Sire",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0",
+    "node": ">=22.18.0",
     "npm": ">=10.0.0"
   },
   "bugs": {
@@ -36,10 +36,12 @@
   },
   "homepage": "https://github.com/damiansire/js-data-structures-algorithms#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.2",
     "@types/jest": "^30.0.0",
     "cross-env": "^10.1.0",
-    "eslint": "^8.57.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "prettier": "^3.10.3",
